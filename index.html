@@ -1,0 +1,134 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#eef5ff">
+<meta name="description" content="伯劳鸟档案馆 · SHRIKE ARCHIVE — 标识导视、医疗文化、私宅定制的作品档案。">
+<title>伯劳鸟档案馆 · SHRIKE ARCHIVE</title>
+<link rel="icon" href="assets/mark.svg" type="image/svg+xml">
+<link rel="stylesheet" href="vendor/leaflet.css">
+<link rel="stylesheet" href="styles.css?v=2">
+<script src="config.js"></script>
+</head>
+<body class="locked">
+<a class="skip" href="#main">跳到正文</a>
+
+<!-- ============ 访问验证 ============ -->
+<div class="gate" id="gate" role="dialog" aria-modal="true" aria-label="访问验证">
+  <div class="gate-bg" aria-hidden="true">
+    <span class="g-ring r1"></span><span class="g-ring r2"></span><span class="g-ring r3"></span>
+    <span class="g-grid"></span><span class="g-beam b1"></span><span class="g-beam b2"></span>
+  </div>
+  <form class="gate-card" id="gateForm" autocomplete="off">
+    <div class="gate-top">
+      <img src="assets/mark.svg" alt="" class="gate-mark">
+      <div class="gate-badge">PRIVATE ARCHIVE · 2012</div>
+    </div>
+    <h1 class="gate-title">伯劳鸟档案馆</h1>
+    <p class="gate-en">SHRIKE&nbsp;ARCHIVE</p>
+    <p class="gate-desc">收录 2023—2025 年标识导视、医疗文化与私宅定制作品。<br>请输入访问密码进入档案。</p>
+    <label class="gate-field">
+      <span>ACCESS CODE</span>
+      <input id="gatePwd" type="password" inputmode="numeric" pattern="[0-9]*" maxlength="12" placeholder="••••••••" autocomplete="current-password" required autofocus aria-label="访问密码">
+      <i class="gate-line"></i>
+    </label>
+    <div class="gate-row">
+      <label class="gate-remember"><input type="checkbox" id="gateRemember" checked><span>记住此设备 30 天</span></label>
+      <button class="gate-btn" id="gateBtn" type="submit"><span>进入档案</span><b>ENTER</b></button>
+    </div>
+    <output class="gate-msg" id="gateMsg" role="status"></output>
+    <div class="gate-foot"><span>SHRIKE ARCHIVE</span><span>© 2026 · PRIVATE WORKS</span></div>
+  </form>
+</div>
+
+<!-- 移动端顶栏 -->
+<header class="mbar" id="mbar">
+  <button class="mbar-btn" id="menuBtn" aria-label="打开导航" aria-expanded="false">
+    <span></span><span></span><span></span>
+  </button>
+  <a class="mbar-brand" href="#/home"><img src="assets/mark.svg" alt=""><span>伯劳鸟档案馆</span></a>
+  <button class="mbar-btn search-jump" id="mSearchBtn" aria-label="搜索">
+    <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+  </button>
+</header>
+
+<div class="scrim" id="scrim" hidden></div>
+
+<div class="shell">
+  <!-- 侧边栏 -->
+  <aside class="side" id="side" aria-label="主导航">
+    <div class="side-head">
+      <a class="brand" href="#/home">
+        <img src="assets/mark.svg" alt="">
+        <div>
+          <strong>伯劳鸟档案馆</strong>
+          <small>SHRIKE ARCHIVE</small>
+        </div>
+      </a>
+      <button class="side-close" id="sideClose" aria-label="关闭导航">×</button>
+    </div>
+
+    <div class="side-tag"><i></i><span>WORK ARCHIVE / 2023—2025</span></div>
+
+    <nav class="nav" id="nav">
+      <a href="#/home" data-view="home"><i>01</i><span>首页</span><em>HOME</em></a>
+      <a href="#/gallery" data-view="gallery"><i>02</i><span>作品库</span><em>GALLERY</em></a>
+      <a href="#/types" data-view="types"><i>03</i><span>文件类型</span><em>BY TYPE</em></a>
+      <a href="#/timeline" data-view="timeline"><i>04</i><span>时间线</span><em>TIMELINE</em></a>
+      <a href="#/map" data-view="map"><i>05</i><span>项目地图</span><em>ATLAS</em></a>
+      <a href="#/about" data-view="about"><i>06</i><span>关于档案</span><em>ABOUT</em></a>
+    </nav>
+
+    <div class="side-stats">
+      <div><b id="sProjects">—</b><span>项目</span></div>
+      <div><b id="sFiles">—</b><span>文件</span></div>
+      <div><b id="sSize">—</b><span>体量</span></div>
+    </div>
+
+    <div class="side-foot">
+      <p>标识导视 · 医疗文化<br>私宅定制 · 空间效果</p>
+      <p class="dim">SESSION 01 · 2026.12.31<br>PASSWORD PROTECTED</p>
+    </div>
+
+    <div class="side-links">
+      <a href="#/about">档案说明</a>
+      <a href="https://github.com/liley2333" target="_blank" rel="noopener">GitHub ↗</a>
+      <button id="lockBtn" type="button">锁定</button>
+    </div>
+  </aside>
+
+  <!-- 主内容 -->
+  <main class="main" id="main">
+    <section id="view" class="view" aria-live="polite"></section>
+    <footer class="foot">
+      <span>伯劳鸟档案馆 · SHRIKE ARCHIVE</span>
+      <span id="footMeta"></span>
+    </footer>
+  </main>
+</div>
+
+<!-- 灯箱 -->
+<div class="lightbox" id="lightbox" hidden role="dialog" aria-modal="true" aria-label="作品预览">
+  <button class="lb-close" id="lbClose" aria-label="关闭">×</button>
+  <button class="lb-arrow prev" id="lbPrev" aria-label="上一张">‹</button>
+  <figure>
+    <div class="lb-stage"><img id="lbImg" alt=""></div>
+    <figcaption>
+      <strong id="lbTitle"></strong>
+      <span id="lbSub"></span>
+      <span id="lbCount"></span>
+      <span id="lbActions"></span>
+    </figcaption>
+  </figure>
+  <button class="lb-arrow next" id="lbNext" aria-label="下一张">›</button>
+</div>
+
+<!-- 项目详情浮层 -->
+<section class="detail" id="detail" hidden aria-label="项目详情"></section>
+
+<script src="vendor/leaflet.js"></script>
+<script src="data/sealed.js?v=2"></script>
+<script src="gate.js?v=2"></script>
+</body>
+</html>
